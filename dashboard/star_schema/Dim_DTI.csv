@@ -1,0 +1,11 @@
+﻿DTI_Key,DTI_Decile,DTI_Min,DTI_Max
+1,Decile 1 (Top 10%),0.125,0.1619
+2,Decile 2 (Top 20%),0.162,0.1988
+3,Decile 3 (Top 30%),0.1989,0.2363
+4,Decile 4 (Top 40%),0.2364,0.2747
+5,Decile 5 (Top 50%),0.2748,0.3133
+6,Decile 6 (Top 60%),0.3134,0.35
+7,Decile 7 (Top 70%),0.3501,0.3871
+8,Decile 8 (Top 80%),0.3872,0.4249
+9,Decile 9 (Top 90%),0.425,0.4618
+10,Decile 10 (Top 100%),0.4619,0.5

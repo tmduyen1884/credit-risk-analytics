@@ -1,0 +1,4 @@
+﻿Routing_Key,Review_Routing
+1,1. Luồng Đỏ (Chặn / Từ chối tự động)
+2,2. Luồng Vàng (Thẩm định chuyên sâu / Bù trừ VIP)
+3,3. Luồng Xanh (Phê duyệt tự động)

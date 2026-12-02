@@ -79,3 +79,18 @@ SELECT
     SUM(CASE WHEN Monthly_Income IS NULL OR Monthly_Income <= 0 THEN 1 ELSE 0 END) AS So_Ho_So_Loi_Thu_Nhap,
     SUM(CASE WHEN Loan_Amount <= 0 THEN 1 ELSE 0 END) AS So_Khoan_Vay_Loi_So_Tien
 FROM loans;
+
+
+-- CÂU 6: TRUY VẤN TRÊN MÔ HÌNH SAO (STAR SCHEMA) - JOIN FACT VỚI DIMENSION
+-- Áp dụng cho các bảng Fact_Loan, Dim_Purpose, Dim_Rating (do notebooks/06_xuat_mo_hinh_sao_data_modeling.py nạp vào data/loans.db)
+-- Cho cùng kết quả như tính trên bảng phẳng loans, nhưng tên mục đích và hạng chỉ lưu một lần ở bảng dimension
+SELECT
+    p.Loan_Purpose AS Muc_Dich_Vay,
+    r.Credit_Rating AS Hang_Tin_Dung,
+    COUNT(*) AS So_Khoan_Vay,
+    ROUND(AVG(f.Is_Default) * 100, 2) AS Ty_Le_No_Xau_Pct
+FROM Fact_Loan f
+JOIN Dim_Purpose p ON f.Purpose_Key = p.Purpose_Key
+JOIN Dim_Rating r ON f.Rating_Key = r.Rating_Key
+GROUP BY p.Loan_Purpose, r.Credit_Rating
+ORDER BY p.Loan_Purpose, r.Credit_Rating;
