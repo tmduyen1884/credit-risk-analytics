@@ -97,7 +97,7 @@ Each dimension relates to `Fact_Loan` on the key column of the same name (one-to
 The script checks the model before saving and stops with an error if any check fails: row count unchanged, total loan amount unchanged, keys unique, no missing key, and joining the tables back reproduces the original text columns. It also loads the five tables into `data/loans.db` and confirms that a SQL `JOIN` returns the same default rate by loan purpose as the flat table.
 
 How to use it:
-- **Power BI:** Get Data, Text/CSV, load each of the five files in `dashboard/star_schema/` one at a time (the dialog accepts one file per load), then check the relationships in Model view (Power BI usually detects them from the matching key names; if not, create them) the relationships in Model view.
+- **Power BI:** Get Data, Text/CSV, load each of the five files in `dashboard/star_schema/` one at a time (the dialog accepts one file per load), then check the relationships in Model view (Power BI usually detects them from the matching key names; if not, create them).
 - **SQL:** query 6 in `sql/queries.sql` joins `Fact_Loan` with `Dim_Purpose` and `Dim_Rating`.
 - The `.pbix` in this repository is built on this star schema: four many-to-one relationships (single direction) from the dimensions to `Fact_Loan`, with the DAX measures in `dashboard/DAX_measures.txt`. The flat table `credit_risk_for_powerbi.csv` is kept for reference.
 
