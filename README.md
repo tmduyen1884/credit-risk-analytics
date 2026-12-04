@@ -1,5 +1,7 @@
 # Retail Credit Risk Analytics (simulated data)
 
+[![pipeline](https://github.com/tmduyen1884/credit-risk-analytics/actions/workflows/pipeline.yml/badge.svg)](https://github.com/tmduyen1884/credit-risk-analytics/actions/workflows/pipeline.yml)
+
 Tiếng Việt: [README_vi.md](README_vi.md)
 
 A personal project that builds an end-to-end analysis workflow for a **simulated** retail loan portfolio of 32,000 loans: data reconciliation and cleaning, finding the strongest predictors of default, proposing an early-warning rule, assigning A–E credit ratings, routing loans into three review lanes, a Power BI dashboard, and a star-schema data model.

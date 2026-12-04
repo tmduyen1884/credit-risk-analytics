@@ -2,6 +2,8 @@ English version: [README.md](README.md)
 
 # Phân tích rủi ro tín dụng trên danh mục cho vay bán lẻ (dữ liệu mô phỏng)
 
+[![pipeline](https://github.com/tmduyen1884/credit-risk-analytics/actions/workflows/pipeline.yml/badge.svg)](https://github.com/tmduyen1884/credit-risk-analytics/actions/workflows/pipeline.yml)
+
 Dự án cá nhân: dựng một quy trình phân tích từ dữ liệu thô đến dashboard cho một danh mục khoản vay bán lẻ **mô phỏng** gồm 32.000 hồ sơ. Quy trình gồm đối soát và làm sạch dữ liệu, tìm yếu tố dự báo nợ xấu, đề xuất luật cảnh báo sớm, xếp hạng khách hàng A–E, phân luồng thẩm định 3 màu, dashboard Power BI và mô hình dữ liệu dạng sao (star schema).
 
 ## Lưu ý quan trọng (đọc trước)
