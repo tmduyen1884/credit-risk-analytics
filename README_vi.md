@@ -53,7 +53,7 @@ Chạy lại cho cùng kết quả (hạt giống ngẫu nhiên cố định). �
 - 4 chỉ số: tổng dư nợ, nợ xấu theo dư nợ (21,69%), nợ xấu theo số hồ sơ (19,69%), tỷ lệ hồ sơ nguy cơ cao (23,92%).
 - 3 biểu đồ: nợ xấu theo mục đích vay, nợ xấu theo hạng tín dụng, phân luồng thẩm định.
 - Công thức DAX nằm trong `dashboard/DAX_measures.txt`.
-- File `.pbix` chứa sẵn dữ liệu đã nạp. Nếu bấm Refresh, hãy trỏ lại nguồn tới `dashboard/credit_risk_for_powerbi.csv` trên máy của bạn.
+- File `.pbix` được dựng trên mô hình sao bên dưới (1 bảng fact và 4 bảng dimension), chứa sẵn dữ liệu đã nạp. Nếu bấm Refresh, hãy trỏ lại 5 nguồn tới các file trong `dashboard/star_schema/` trên máy của bạn.
 
 ## Mô hình dữ liệu dạng sao (star schema)
 
@@ -82,9 +82,9 @@ Mỗi bảng dimension nối với `Fact_Loan` bằng cột khóa cùng tên (qu
 Script tự kiểm tra mô hình trước khi lưu và dừng với lỗi nếu có kiểm tra không đạt: số dòng không đổi, tổng dư nợ không đổi, khóa duy nhất, không có khóa rỗng, và nối ngược các bảng ra lại đúng các cột chữ ban đầu. Script cũng nạp 5 bảng vào `data/loans.db` và xác nhận một câu `JOIN` trong SQL cho cùng tỷ lệ nợ xấu theo mục đích vay như bảng phẳng.
 
 Cách dùng:
-- **Power BI:** Get Data, Text/CSV, nạp 5 file trong `dashboard/star_schema/`, rồi tạo quan hệ ở Model view.
+- **Power BI:** Get Data, Text/CSV, nạp lần lượt từng file trong 5 file ở `dashboard/star_schema/` (mỗi lần chọn 1 file), rồi kiểm tra quan hệ ở Model view (Power BI thường tự nhận theo tên cột khóa trùng nhau; nếu chưa có thì tạo).
 - **SQL:** Câu 6 trong `sql/queries.sql` nối `Fact_Loan` với `Dim_Purpose` và `Dim_Rating`.
-- File `.pbix` trong repo được dựng trên bảng phẳng `credit_risk_for_powerbi.csv`, chưa dựng lại trên mô hình sao. Các file mô hình sao được cung cấp để bạn dựng mô hình đó.
+- File `.pbix` trong repo được dựng trên mô hình sao này: 4 quan hệ nhiều-một (lọc một chiều) từ các dimension về `Fact_Loan`, công thức DAX nằm trong `dashboard/DAX_measures.txt`. Bảng phẳng `credit_risk_for_powerbi.csv` được giữ lại để tham khảo.
 
 ## Hạn chế
 

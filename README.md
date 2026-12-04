@@ -54,7 +54,7 @@ Runs are reproducible (fixed random seed). Paths are resolved from the project f
 - Four headline numbers: total loans outstanding, default rate by balance (21.69%), default rate by number of loans (19.69%), high-risk loan share (23.92%).
 - Three charts: default rate by loan purpose, default rate by credit rating, review routing.
 - DAX formulas are in `dashboard/DAX_measures.txt` (Vietnamese descriptions).
-- The `.pbix` file contains the loaded data. If you click Refresh, point the source to `dashboard/credit_risk_for_powerbi.csv` on your machine.
+- The `.pbix` is built on the star schema below (one fact table and four dimension tables). It contains the loaded data. If you click Refresh, point the five sources to the files in `dashboard/star_schema/` on your machine.
 
 **Dashboard label translation**
 
@@ -95,9 +95,9 @@ Each dimension relates to `Fact_Loan` on the key column of the same name (one-to
 The script checks the model before saving and stops with an error if any check fails: row count unchanged, total loan amount unchanged, keys unique, no missing key, and joining the tables back reproduces the original text columns. It also loads the five tables into `data/loans.db` and confirms that a SQL `JOIN` returns the same default rate by loan purpose as the flat table.
 
 How to use it:
-- **Power BI:** Get Data, Text/CSV, load the five files in `dashboard/star_schema/`, then create the relationships in Model view.
+- **Power BI:** Get Data, Text/CSV, load each of the five files in `dashboard/star_schema/` one at a time (the dialog accepts one file per load), then check the relationships in Model view (Power BI usually detects them from the matching key names; if not, create them) the relationships in Model view.
 - **SQL:** query 6 in `sql/queries.sql` joins `Fact_Loan` with `Dim_Purpose` and `Dim_Rating`.
-- The `.pbix` in this repository was built on the flat table `credit_risk_for_powerbi.csv`. It has not been rebuilt on the star schema; the star-schema files are provided for building that model.
+- The `.pbix` in this repository is built on this star schema: four many-to-one relationships (single direction) from the dimensions to `Fact_Loan`, with the DAX measures in `dashboard/DAX_measures.txt`. The flat table `credit_risk_for_powerbi.csv` is kept for reference.
 
 ## Limitations
 

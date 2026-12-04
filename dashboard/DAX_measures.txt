@@ -1,20 +1,21 @@
 CÔNG THỨC DAX CỦA DASHBOARD (credit_risk_dashboard.pbix)
 ============================================================
-Bảng dữ liệu: credit_risk_for_powerbi (32.000 dòng, 14 cột) - nạp từ file credit_risk_for_powerbi.csv.
-Các measure dưới đây đều được tạo trên bảng này.
+Mô hình sao (star schema): bảng fact Fact_Loan (32.000 dòng) nối với 4 bảng dimension Dim_Purpose, Dim_Rating,
+Dim_Routing, Dim_DTI bằng cột khóa cùng tên (quan hệ nhiều-một, lọc một chiều). Nạp 5 file trong dashboard/star_schema/.
+Các measure dưới đây đều được tạo trên bảng Fact_Loan.
 
 ------------------------------------------------------------
 1) Total_Loan_Amount - tổng dư nợ (đồng)
 ------------------------------------------------------------
-Total_Loan_Amount = SUM('credit_risk_for_powerbi'[Loan_Amount])
+Total_Loan_Amount = SUM(Fact_Loan[Loan_Amount])
 
 ------------------------------------------------------------
 2) Defaulted_Loan_Amount - dư nợ của các khoản vay vỡ nợ
 ------------------------------------------------------------
 Defaulted_Loan_Amount =
 CALCULATE(
-    SUM('credit_risk_for_powerbi'[Loan_Amount]),
-    'credit_risk_for_powerbi'[Is_Default] = 1
+    SUM(Fact_Loan[Loan_Amount]),
+    Fact_Loan[Is_Default] = 1
 )
 
 ------------------------------------------------------------
@@ -28,8 +29,8 @@ DIVIDE([Defaulted_Loan_Amount], [Total_Loan_Amount], 0)
 ------------------------------------------------------------
 Default_Rate_By_Count =
 DIVIDE(
-    CALCULATE(COUNTROWS('credit_risk_for_powerbi'), 'credit_risk_for_powerbi'[Is_Default] = 1),
-    COUNTROWS('credit_risk_for_powerbi'),
+    CALCULATE(COUNTROWS(Fact_Loan), Fact_Loan[Is_Default] = 1),
+    COUNTROWS(Fact_Loan),
     0
 )
 
@@ -38,15 +39,16 @@ DIVIDE(
 ------------------------------------------------------------
 High_Risk_Customer_Rate =
 DIVIDE(
-    CALCULATE(COUNTROWS('credit_risk_for_powerbi'), 'credit_risk_for_powerbi'[High_Risk_Flag] = 1),
-    COUNTROWS('credit_risk_for_powerbi'),
+    CALCULATE(COUNTROWS(Fact_Loan), Fact_Loan[High_Risk_Flag] = 1),
+    COUNTROWS(Fact_Loan),
     0
 )
 
 ------------------------------------------------------------
 6) Customer_Count - số hồ sơ (dùng cho biểu đồ phân luồng)
 ------------------------------------------------------------
-Customer_Count = COUNTROWS('credit_risk_for_powerbi')
+Customer_Count = COUNTROWS(Fact_Loan)
+(định dạng: số nguyên, có dấu phân cách hàng nghìn)
 
 ------------------------------------------------------------
 7) Total_Loan_Amount_Ty - tổng dư nợ quy đổi sang tỷ đồng (định dạng: số thập phân, 2 chữ số)
@@ -58,6 +60,12 @@ Total_Loan_Amount_Ty = DIVIDE([Total_Loan_Amount], 1000000000)
    (thẻ Card tự rút gọn số lớn, ví dụ 3.931,64 thành "3.93K"; dạng chữ giữ nguyên số)
 ------------------------------------------------------------
 Total_Loan_Amount_Ty_Text = FORMAT(DIVIDE([Total_Loan_Amount], 1000000000), "#,##0.00")
+
+------------------------------------------------------------
+9) Customer_Count_Text - dạng chữ của số hồ sơ, dùng cho thẻ KPI "Tổng số hồ sơ"
+   (thẻ Card rút gọn 32000 thành "32K"; dạng chữ giữ nguyên số)
+------------------------------------------------------------
+Customer_Count_Text = FORMAT(COUNTROWS(Fact_Loan), "#,##0")
 
 ============================================================
 GIÁ TRỊ TRÊN DASHBOARD (dùng để đối chiếu)
